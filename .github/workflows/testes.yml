@@ -17,7 +17,7 @@ jobs:
       - name: imagem do nginx sobe e responde
         run: |
           docker build -t eg-portal .
-          docker run -d --name p -p 8080:80 eg-portal
+          docker run -d --name portal -p 8080:80 eg-portal
           sleep 2
           curl -fsS http://127.0.0.1:8080/ | grep -q 'Portal EG'
           curl -fsS http://127.0.0.1:8080/nova-senha/ | grep -q 'Nova senha'
