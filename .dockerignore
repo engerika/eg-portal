@@ -1,0 +1,5 @@
+.git
+.github
+*.md
+testes
+.DS_Store
