@@ -1,0 +1,105 @@
+/* Estilo comum do portal. Cores, raios e sombras vêm de tokens.css
+   (cópia de eg-marca/eg/tokens.css — mudou lá, copiar de novo). */
+@font-face {
+  font-family: "Geist";
+  src: url("/comum/fontes/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--eb-fonte-display);
+  color: var(--eb-texto);
+  background: var(--eb-gradiente-fundo);
+  line-height: 1.5;
+}
+
+.folha {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 48px 20px 32px;
+}
+
+.marca { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+.marca div { display: flex; flex-direction: column; line-height: 1.2; }
+.marca strong { font-weight: 600; }
+.marca span { color: var(--eb-texto-suave); font-size: .9rem; }
+
+.cartao {
+  background: var(--eb-gradiente-card);
+  border-radius: var(--eb-radius-card);
+  box-shadow: var(--eb-elevacao-2), var(--eb-brilho);
+  padding: var(--eb-pad-card) 28px;
+}
+.cartao h1 { margin: 0 0 20px; font-size: 1.6rem; font-weight: 400; letter-spacing: -.01em; }
+
+label { display: block; font-size: .9rem; font-weight: 500; margin: 14px 0 6px; }
+input {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;            /* 16px: o iPhone não dá zoom ao focar */
+  color: var(--eb-texto);
+  background: var(--eb-branco);
+  border: 1px solid var(--eb-cinza-300);
+  border-radius: var(--eb-radius-sm);
+  padding: 12px 14px;
+}
+input:focus-visible, a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--eb-acento);
+  outline-offset: 2px;
+}
+
+.botao, .botao-sec, .botao-texto {
+  font: inherit; font-weight: 600; cursor: pointer;
+  border-radius: var(--eb-radius); padding: 13px 20px;
+  transition: transform var(--eb-dur) var(--eb-ease), box-shadow var(--eb-dur) var(--eb-ease);
+}
+.botao {
+  width: 100%; margin-top: 22px; border: 0;
+  color: var(--eb-texto-invertido);
+  background: var(--eb-gradiente-botao);       /* as duas pontas passam 4,5:1 */
+  box-shadow: var(--eb-sombra-botao);
+}
+.botao:hover:not(:disabled) { transform: var(--eb-elevar); }
+.botao:disabled { opacity: .6; cursor: progress; }
+.botao-sec {
+  border: 1px solid var(--eb-subtom-300);
+  color: var(--eb-primaria-texto);
+  background: var(--eb-subtom-100);
+}
+.botao-texto {
+  border: 0; background: none; padding: 13px 4px;
+  color: var(--eb-texto-suave); text-decoration: underline;
+}
+
+a { color: var(--eb-primaria-texto); }
+.mensagem { min-height: 1.5em; margin: 14px 0 0; color: var(--eb-primaria-texto); font-weight: 500; }
+.mensagem:empty { margin: 0; }
+.rodape { margin: 18px 0 0; font-size: .95rem; }
+.dica { margin: 6px 0 0; font-size: .85rem; color: var(--eb-texto-suave); }
+.aviso { text-align: center; color: var(--eb-texto-suave); }
+.quem { margin: -12px 0 18px; color: var(--eb-texto-suave); word-break: break-all; }
+
+.fronts { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.front {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 18px; border-radius: var(--eb-radius);
+  background: var(--eb-subtom-50); border: 1px solid var(--eb-subtom-200);
+  color: var(--eb-texto); text-decoration: none; font-weight: 500;
+}
+a.front:hover { box-shadow: var(--eb-elevacao-1); transform: var(--eb-elevar); }
+a.front::after { content: "→"; color: var(--eb-primaria-texto); }
+.front.em-breve { color: var(--eb-texto-suave); background: var(--eb-cinza-50); border-color: var(--eb-cinza-200); }
+.front small { font-size: .8rem; }
+
+.sair { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 24px; }
+
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

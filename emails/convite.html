@@ -1,0 +1,12 @@
+<!-- Modelo do e-mail de convite. Lido pelo Supabase Auth (GoTrue) pela
+     variável MAILER_TEMPLATES_INVITE. O link cai em portal.egenharia.com.br,
+     que repassa para /nova-senha/ (a pessoa escolhe a própria senha). -->
+<div style="font-family:Arial,Helvetica,sans-serif;color:#2a1b14;max-width:520px;margin:0 auto;padding:24px">
+  <p style="font-size:18px;margin:0 0 16px"><strong>EG Engenharia</strong> · Portal</p>
+  <p>Você foi convidado para o portal da EG Engenharia, com a conta <strong>{{ .Email }}</strong>.</p>
+  <p style="margin:28px 0">
+    <a href="{{ .ConfirmationURL }}" style="background:#a84a28;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:12px;font-weight:bold">Criar minha senha</a>
+  </p>
+  <p style="color:#6b5e55;font-size:14px">O link funciona uma vez só. Se expirar, peça outro à EG.</p>
+  <p style="color:#6b5e55;font-size:12px;margin-top:32px">Este endereço não recebe respostas. Dúvidas: egenharia.com.br</p>
+</div>

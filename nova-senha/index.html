@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nova senha — Portal EG Engenharia</title>
+<link rel="icon" href="/comum/simbolo-cor.png">
+<link rel="stylesheet" href="/comum/tokens.css">
+<link rel="stylesheet" href="/comum/estilo.css">
+<script src="/comum/supabase-2.120.1.js"></script>
+<script type="module" src="/nova-senha/nova-senha.js"></script>
+</head>
+<body>
+<main class="folha">
+  <header class="marca">
+    <img src="/comum/simbolo-cor.png" alt="" width="40" height="40">
+    <div><strong>EG Engenharia</strong><span>Portal</span></div>
+  </header>
+
+  <p id="carregando" class="aviso">Conferindo o link…</p>
+
+  <section id="tela-senha" class="cartao" hidden>
+    <h1 id="titulo">Defina uma nova senha</h1>
+    <p class="quem" id="quem"></p>
+    <form id="form-senha" novalidate>
+      <label for="senha">Senha nova</label>
+      <input id="senha" type="password" autocomplete="new-password" minlength="10" required aria-describedby="dica">
+      <p class="dica" id="dica">Pelo menos 10 caracteres. Uma frase curta é mais fácil de lembrar e mais difícil de adivinhar.</p>
+      <label for="confirma">Repita a senha</label>
+      <input id="confirma" type="password" autocomplete="new-password" minlength="10" required>
+      <button type="submit" class="botao">Salvar e entrar</button>
+    </form>
+    <p class="mensagem" id="msg-senha" role="alert" aria-live="assertive"></p>
+  </section>
+
+  <section id="tela-link-ruim" class="cartao" hidden>
+    <h1>Link inválido</h1>
+    <p id="msg-link">O link expirou ou já foi usado.</p>
+    <p class="rodape"><a href="/">Ir para a página de entrar</a></p>
+  </section>
+</main>
+</body>
+</html>

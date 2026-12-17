@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Entrar — Portal EG Engenharia</title>
+<link rel="icon" href="/comum/simbolo-cor.png">
+<link rel="stylesheet" href="/comum/tokens.css">
+<link rel="stylesheet" href="/comum/estilo.css">
+<script src="/comum/supabase-2.120.1.js"></script>
+<script type="module" src="/entrar.js"></script>
+</head>
+<body>
+<main class="folha">
+  <header class="marca">
+    <img src="/comum/simbolo-cor.png" alt="" width="40" height="40">
+    <div><strong>EG Engenharia</strong><span>Portal</span></div>
+  </header>
+
+  <p id="carregando" class="aviso">Carregando…</p>
+
+  <!-- Entrar -->
+  <section id="tela-entrar" class="cartao" hidden>
+    <h1>Entrar</h1>
+    <form id="form-entrar" novalidate>
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="username" inputmode="email" required>
+      <label for="senha">Senha</label>
+      <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+      <button type="submit" class="botao">Entrar</button>
+    </form>
+    <p class="mensagem" id="msg-entrar" role="alert" aria-live="assertive"></p>
+    <p class="rodape"><a href="#" id="link-esqueci">Esqueci a senha</a></p>
+  </section>
+
+  <!-- Esqueci a senha -->
+  <section id="tela-esqueci" class="cartao" hidden>
+    <h1>Esqueci a senha</h1>
+    <div id="esqueci-ligado">
+      <p>Informe o e-mail da sua conta. Se ele estiver cadastrado, mandamos um link para criar uma senha nova.</p>
+      <form id="form-esqueci" novalidate>
+        <label for="email-esqueci">E-mail</label>
+        <input id="email-esqueci" name="email" type="email" autocomplete="username" inputmode="email" required>
+        <button type="submit" class="botao">Mandar o link</button>
+      </form>
+    </div>
+    <p id="esqueci-desligado" hidden>Por enquanto a troca de senha é feita pela EG. <a id="link-contato" href="#">Fale com a gente</a> e informe o e-mail da sua conta.</p>
+    <p class="mensagem" id="msg-esqueci" role="status" aria-live="polite"></p>
+    <p class="rodape"><a href="#" id="link-voltar">Voltar para entrar</a></p>
+  </section>
+
+  <!-- Logado: escolher o front -->
+  <section id="tela-escolher" class="cartao" hidden>
+    <h1>Olá</h1>
+    <p class="quem" id="quem"></p>
+    <div id="sem-acesso" hidden>
+      <p>Sua conta existe, mas ainda não tem acesso a nenhuma área. <a id="link-contato-2" href="#">Fale com a EG</a> para liberar.</p>
+    </div>
+    <ul id="fronts" class="fronts"></ul>
+    <p class="mensagem" id="msg-escolher" role="alert" aria-live="assertive"></p>
+    <div class="sair">
+      <button type="button" class="botao-sec" id="sair">Sair</button>
+      <button type="button" class="botao-texto" id="sair-todos">Sair de todos os aparelhos</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>
