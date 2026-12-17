@@ -7,8 +7,8 @@ export const SUPABASE_ANON =
 
 // "Esqueci a senha" só funciona com o SMTP configurado no Supabase.
 // Enquanto for false, o link mostra "fale com a EG" em vez de prometer um
-// e-mail que não sai. Ligar depois do teste do passo a passo do SMTP.
-export const RECUPERACAO_LIGADA = false;
+// e-mail que não sai. Ligado em 2026-12-17, depois do teste do SMTP.
+export const RECUPERACAO_LIGADA = true;
 
 // Quem procurar quando a conta não tem acesso ou a senha não volta.
 export const CONTATO = 'https://egenharia.com.br/#contato';
